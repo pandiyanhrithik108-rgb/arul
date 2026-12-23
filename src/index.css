@@ -1,0 +1,576 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #07090C;
+  --color-surface: #10141A;
+  --color-surface-elevated: #161C24;
+  --color-accent: #F2B705;
+  --color-accent-hover: #FACC15;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #07090C;
+    color: #F4F5F7;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* ==========================================================================
+   ARCHITECTURAL BACKDROP & PERSPECTIVE GRID
+   ========================================================================== */
+
+.arch-canvas {
+  background-color: #07090C;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 72% 18%, rgba(242, 183, 5, 0.075), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 80%, rgba(148, 163, 184, 0.05), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+}
+
+/* Navigation link hover underline */
+.nav-link-line {
+  position: relative;
+}
+
+.nav-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #F2B705;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-line:hover::after,
+.nav-link-line:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   HERO 3D PARALLAX PORTRAIT STAGE (Advanced CSS preserve-3d)
+   ========================================================================== */
+
+.hero-stage-viewport {
+  perspective: 1200px;
+  perspective-origin: 50% 48%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 35%;
+}
+
+.hero-stage-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.hero-stage-rig.is-auto-orbit {
+  animation: heroAmbientOrbit 11s ease-in-out infinite;
+}
+
+@keyframes heroAmbientOrbit {
+  0%, 100% {
+    transform: rotateX(3deg) rotateY(-6deg);
+  }
+  25% {
+    transform: rotateX(-2.5deg) rotateY(4deg);
+  }
+  50% {
+    transform: rotateX(2deg) rotateY(7deg);
+  }
+  75% {
+    transform: rotateX(-3deg) rotateY(-4deg);
+  }
+}
+
+.hero-layer-floor {
+  position: absolute;
+  inset: 14% 6% 4% 6%;
+  transform-style: preserve-3d;
+  transform: translateZ(-95px) rotateX(68deg);
+  border-radius: 20px;
+  border: 1px solid rgba(242, 183, 5, 0.18);
+  background-image:
+    linear-gradient(to right, rgba(242, 183, 5, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 183, 5, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 50%, black 25%, transparent 78%);
+  pointer-events: none;
+}
+
+.hero-layer-orbit-ring {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  left: 50%;
+  top: 52%;
+  margin-left: -195px;
+  margin-top: -195px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(242, 183, 5, 0.24);
+  transform: translateZ(-55px) rotateX(72deg) rotateZ(0deg);
+  animation: spinRingZ 32s linear infinite;
+  pointer-events: none;
+}
+
+.hero-layer-orbit-ring-outer {
+  position: absolute;
+  width: 470px;
+  height: 470px;
+  left: 50%;
+  top: 52%;
+  margin-left: -235px;
+  margin-top: -235px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: translateZ(-70px) rotateX(72deg) rotateZ(0deg);
+  animation: spinRingZReverse 48s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinRingZ {
+  from {
+    transform: translateZ(-55px) rotateX(72deg) rotateZ(0deg);
+  }
+  to {
+    transform: translateZ(-55px) rotateX(72deg) rotateZ(360deg);
+  }
+}
+
+@keyframes spinRingZReverse {
+  from {
+    transform: translateZ(-70px) rotateX(72deg) rotateZ(360deg);
+  }
+  to {
+    transform: translateZ(-70px) rotateX(72deg) rotateZ(0deg);
+  }
+}
+
+.hero-layer-backplate {
+  position: absolute;
+  inset: 28px 28px 28px 28px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at var(--glare-x) var(--glare-y), rgba(242, 183, 5, 0.16), transparent 56%),
+    linear-gradient(155deg, rgba(22, 28, 36, 0.94) 0%, rgba(12, 15, 20, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 34px 70px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateZ(-28px);
+  overflow: hidden;
+}
+
+.hero-layer-rim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 60%, rgba(242, 183, 5, 0.24), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 28% 42%, rgba(255, 232, 179, 0.14), transparent 65%);
+  pointer-events: none;
+}
+
+.hero-layer-portrait {
+  position: absolute;
+  inset: 12px 28px 28px 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translateZ(26px);
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0 0 18px 18px;
+}
+
+.hero-portrait-img {
+  width: auto;
+  max-width: 100%;
+  height: 114%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.78)) contrast(1.03);
+  transform-origin: bottom center;
+}
+
+.hero-layer-callout-top {
+  position: absolute;
+  top: 44px;
+  right: 10px;
+  transform: translateZ(62px);
+  background: rgba(16, 20, 26, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.75);
+}
+
+.hero-layer-callout-bottom {
+  position: absolute;
+  bottom: 44px;
+  left: 10px;
+  transform: translateZ(72px);
+  background: rgba(16, 20, 26, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(242, 183, 5, 0.28);
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.78);
+}
+
+/* ==========================================================================
+   ARCHITECTURAL MARQUEE RIBBON
+   ========================================================================== */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   3D ISOMETRIC AWS ARCHITECTURE SCENE (TECHCART VPC)
+   ========================================================================== */
+
+.iso-viewport {
+  perspective: 1450px;
+  perspective-origin: 50% 42%;
+  min-height: 470px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.iso-plane {
+  position: relative;
+  width: 520px;
+  height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.iso-plane.view-isometric {
+  transform: rotateX(55deg) rotateZ(-36deg) scale(0.94);
+}
+
+.iso-plane.view-exploded {
+  transform: rotateX(58deg) rotateZ(-38deg) translateY(24px) scale(0.88);
+}
+
+.iso-plane.view-blueprint {
+  transform: rotateX(0deg) rotateZ(0deg) scale(1);
+}
+
+/* VPC Base Foundation Plate */
+.iso-vpc-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(16, 20, 26, 0.95) 0%, rgba(11, 14, 19, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    -14px 18px 0 0 rgba(8, 11, 15, 0.92),
+    -14px 18px 0 1px rgba(255, 255, 255, 0.08),
+    -28px 40px 55px rgba(0, 0, 0, 0.72);
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle VPC Subnet Zones */
+.iso-subnet-public {
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  width: 220px;
+  height: 138px;
+  border-radius: 10px;
+  border: 1px dashed rgba(242, 183, 5, 0.32);
+  background: rgba(242, 183, 5, 0.035);
+  transform: translateZ(2px);
+}
+
+.iso-subnet-private {
+  position: absolute;
+  left: 20px;
+  bottom: 22px;
+  width: 315px;
+  height: 158px;
+  border-radius: 10px;
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.035);
+  transform: translateZ(2px);
+}
+
+.iso-subnet-async {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  width: 242px;
+  height: 138px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  transform: translateZ(2px);
+}
+
+/* Extruded 3D CSS Service Prism */
+.iso-node-anchor {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.iso-node-anchor:focus-visible {
+  outline: 2px solid #F2B705;
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+.iso-block {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: #171D26;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 240ms ease;
+  box-shadow:
+    -7px 9px 0 0 #0D1117,
+    -7px 9px 0 1px rgba(255, 255, 255, 0.09),
+    -14px 18px 24px rgba(0, 0, 0, 0.65);
+}
+
+.iso-node-anchor:hover .iso-block {
+  transform: translateZ(14px);
+  border-color: rgba(242, 183, 5, 0.65);
+  background: #1D2531;
+}
+
+.iso-node-anchor.is-selected .iso-block {
+  transform: translateZ(18px);
+  border-color: #F2B705;
+  background: #1E2530;
+  box-shadow:
+    -9px 11px 0 0 #2B2310,
+    -9px 11px 0 1px rgba(242, 183, 5, 0.55),
+    -18px 24px 30px rgba(0, 0, 0, 0.78);
+}
+
+/* Exploded strata vertical elevation per tier */
+.view-exploded .iso-tier-edge {
+  transform: translateZ(74px);
+}
+.view-exploded .iso-tier-app {
+  transform: translateZ(46px);
+}
+.view-exploded .iso-tier-data {
+  transform: translateZ(14px);
+}
+.view-exploded .iso-tier-async {
+  transform: translateZ(56px);
+}
+.view-exploded .iso-tier-security {
+  transform: translateZ(26px);
+}
+
+.view-isometric .iso-tier-edge {
+  transform: translateZ(22px);
+}
+.view-isometric .iso-tier-app {
+  transform: translateZ(26px);
+}
+.view-isometric .iso-tier-data {
+  transform: translateZ(18px);
+}
+.view-isometric .iso-tier-async {
+  transform: translateZ(20px);
+}
+.view-isometric .iso-tier-security {
+  transform: translateZ(16px);
+}
+
+.view-blueprint .iso-tier-edge,
+.view-blueprint .iso-tier-app,
+.view-blueprint .iso-tier-data,
+.view-blueprint .iso-tier-async,
+.view-blueprint .iso-tier-security {
+  transform: translateZ(4px);
+}
+
+.view-blueprint .iso-block {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.view-blueprint .iso-vpc-plate {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Animated 3D Data Flow Traces */
+.iso-trace-line {
+  stroke-dasharray: 6 6;
+  animation: traceFlow 1.8s linear infinite;
+}
+
+@keyframes traceFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==========================================================================
+   3D TILT SKILL CARDS WITH SPECULAR LIGHT SWEEP
+   ========================================================================== */
+
+.tilt-card-wrap {
+  perspective: 950px;
+}
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+  will-change: transform;
+}
+
+.tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(242, 183, 5, 0.11),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.tilt-card:hover::before {
+  opacity: 1;
+}
+
+.tilt-card-inner {
+  transform: translateZ(18px);
+}
+
+/* ==========================================================================
+   3D FLIP CREDENTIAL PLAQUES
+   ========================================================================== */
+
+.flip-scene {
+  perspective: 1100px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 204px;
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stage-rig.is-auto-orbit,
+  .hero-layer-orbit-ring,
+  .hero-layer-orbit-ring-outer,
+  .marquee-track,
+  .iso-trace-line {
+    animation: none !important;
+  }
+
+  .hero-stage-rig,
+  .iso-plane,
+  .iso-node-anchor,
+  .iso-block,
+  .tilt-card,
+  .flip-card {
+    transition-duration: 0.01ms !important;
+  }
+}

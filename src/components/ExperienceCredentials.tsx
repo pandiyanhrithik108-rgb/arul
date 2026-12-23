@@ -34,7 +34,7 @@ export const ExperienceCredentials: React.FC = () => {
               03. Experience & Training
             </p>
             <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F5F7]">
-              Hands-on DevOps & cloud workflows
+              Hands-on cloud, DevOps & UI/UX workflows
             </h2>
 
             <div className="mt-10 divide-y divide-white/[0.08]">
@@ -47,13 +47,31 @@ export const ExperienceCredentials: React.FC = () => {
                       </span>
                       {item.role}
                     </h3>
-                    <span className="text-xs font-mono text-[#98A2B3] tabular-nums">
-                      {item.period}
-                    </span>
+                    {item.period && (
+                      <span className="text-xs font-mono text-[#98A2B3] tabular-nums">
+                        {item.period}
+                      </span>
+                    )}
                   </div>
 
-                  <p className="mt-2 text-sm text-[#98A2B3]">
+                  <p className="mt-2 text-sm text-[#98A2B3] flex flex-wrap items-center gap-y-1">
                     <span className="text-[#E4E7EC] font-medium">{item.organization}</span>
+                    {item.employmentType && (
+                      <>
+                        <span className="mx-2 text-white/25" aria-hidden="true">
+                          ·
+                        </span>
+                        <span>{item.employmentType}</span>
+                      </>
+                    )}
+                    {item.location && (
+                      <>
+                        <span className="mx-2 text-white/25" aria-hidden="true">
+                          ·
+                        </span>
+                        <span>{item.location}</span>
+                      </>
+                    )}
                     {item.credentialId && (
                       <>
                         <span className="mx-2 text-white/25" aria-hidden="true">
@@ -65,6 +83,24 @@ export const ExperienceCredentials: React.FC = () => {
                       </>
                     )}
                   </p>
+
+                  {(item.program || item.startDateNote) && (
+                    <p className="mt-1.5 text-xs font-mono text-[#F2B705]/90 flex flex-wrap items-center gap-y-1">
+                      {item.program && <span>{item.program}</span>}
+                      {item.program && item.startDateNote && (
+                        <span className="mx-2 text-white/25" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                      {item.startDateNote && <span className="text-[#98A2B3]">{item.startDateNote}</span>}
+                    </p>
+                  )}
+
+                  {item.summary && (
+                    <p className="mt-4 text-[15px] leading-relaxed text-[#D0D5DD]">
+                      {item.summary}
+                    </p>
+                  )}
 
                   <ul className="mt-5 space-y-3">
                     {item.bullets.map((bullet, idx) => (
@@ -114,7 +150,7 @@ export const ExperienceCredentials: React.FC = () => {
                   <div key={cert.id} className="flip-scene">
                     <div className={`flip-card ${isFlipped ? 'is-flipped' : ''}`}>
                       {/* Front Face */}
-                      <div className="flip-face rounded-2xl bg-[#10141A] border border-white/[0.09] p-6 flex flex-col justify-between">
+                      <div className="flip-face flip-face-front rounded-2xl bg-[#10141A] border border-white/[0.09] p-6 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-3 text-xs font-mono text-[#98A2B3]">
                             <span className="text-[#F2B705]">{cert.issuer}</span>

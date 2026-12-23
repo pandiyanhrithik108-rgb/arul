@@ -9,6 +9,7 @@ const FILTER_TABS: { id: FilterId; label: string }[] = [
   { id: 'devops', label: 'DevOps & CI/CD' },
   { id: 'os', label: 'OS & Scripting' },
   { id: 'networking', label: 'Networking & Security' },
+  { id: 'uiux', label: 'UI/UX Design' },
 ];
 
 const TiltSkillCard: React.FC<{ domain: SkillDomain; singleView: boolean }> = ({

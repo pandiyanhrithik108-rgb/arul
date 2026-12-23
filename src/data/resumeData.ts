@@ -26,7 +26,7 @@ export const PROOF_METRICS = [
   },
   {
     value: '7.32',
-    label: 'B.Sc. Computer Engineering',
+    label: 'B.Tech Computer Science & Engineering',
     detail: 'Rajiv Gandhi College of Engineering & Tech',
   },
   {
@@ -47,6 +47,7 @@ export const MARQUEE_ITEMS = [
   'CloudWatch & CloudTrail',
   'IAM, KMS & Secrets Manager',
   'Linux & Nginx Administration',
+  'UI/UX & Digital Product Design',
 ];
 
 export interface ArchitectureNode {
@@ -157,7 +158,7 @@ export const TECHCART_STACK = [
 ];
 
 export interface SkillDomain {
-  id: 'aws' | 'devops' | 'os' | 'networking';
+  id: 'aws' | 'devops' | 'os' | 'networking' | 'uiux';
   index: string;
   title: string;
   subtitle: string;
@@ -221,7 +222,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
     title: 'Operating Systems, Scripting & Web',
     subtitle: 'Linux server administration, shell automation, and web/database runtimes',
     count: 5,
-    spanClass: 'lg:col-span-5',
+    spanClass: 'lg:col-span-4',
     skills: [
       'Linux (Ubuntu, Amazon Linux)',
       'Bash Scripting',
@@ -236,7 +237,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
     title: 'Networking, Security & Monitoring',
     subtitle: 'Subnet isolation, least-privilege IAM, DNS routing, and cloud telemetry',
     count: 9,
-    spanClass: 'lg:col-span-7',
+    spanClass: 'lg:col-span-4',
     skills: [
       'VPC',
       'Public/Private Subnets',
@@ -249,6 +250,22 @@ export const SKILL_DOMAINS: SkillDomain[] = [
       'CloudWatch Logs, Metrics & Alarms',
     ],
   },
+  {
+    id: 'uiux',
+    index: '05.',
+    title: 'UI/UX & Visual Product Design',
+    subtitle: 'User-centered interfaces, visual systems, and digital product layouts',
+    count: 6,
+    spanClass: 'lg:col-span-4',
+    skills: [
+      'User Interface Design',
+      'User Experience Principles',
+      'Visual Design',
+      'Digital Product Design',
+      'User-Centered Design',
+      'Usability & Visual Consistency',
+    ],
+  },
 ];
 
 export interface ExperienceItem {
@@ -256,22 +273,35 @@ export interface ExperienceItem {
   index: string;
   role: string;
   organization: string;
-  period: string;
+  employmentType?: string;
+  period?: string;
+  startDateNote?: string;
+  location?: string;
+  program?: string;
   credentialId?: string;
+  summary?: string;
   bullets: string[];
 }
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    id: 'iamtechni',
+    id: 'digicherry',
     index: '01.',
-    role: 'DevOps & Cloud Engineering Intern',
-    organization: 'IAMTECHNI',
-    period: 'Nov 2026 – Dec 2026',
-    credentialId: 'IAMT-PRO-2026-7G34A',
+    role: 'UI/UX Designer Intern',
+    organization: 'Digicherry Private Limited',
+    employmentType: 'Internship',
+    period: 'Mar 2026 – Present',
+    startDateNote: 'Since March 09, 2026',
+    location: 'Puducherry, India · On-site',
+    program: 'Puducherry Digital Internship Program',
+    summary:
+      'Currently working as a UI/UX Designer Intern at Digicherry through the Digital Internship Program, gaining hands-on experience in user interface design, user experience principles, visual design, and digital product design.',
     bullets: [
-      'Completed a 1-month Professional Internship focused on real-world DevOps and Cloud Engineering workflows (Credential ID: IAMT-PRO-2026-7G34A).',
-      'Worked across core DevOps and cloud areas including AWS, Linux administration, Docker, Kubernetes, Jenkins, CI/CD pipelines, Ansible, Puppet, MySQL, and Git/GitHub version control.',
+      'Designed user interfaces and visual layouts for digital products.',
+      'Created and refined UI/UX designs based on project requirements.',
+      'Applied user-centered design principles to improve usability and visual consistency.',
+      'Worked with design tools and collaborated on digital design projects.',
+      'Gained practical experience working in a professional company environment.',
     ],
   },
   {
@@ -279,17 +309,29 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     index: '02.',
     role: 'AWS DevOps Trainee',
     organization: 'FITA Academy',
-    period: 'In Progress',
     bullets: [
       'Built and managed AWS infrastructure including custom VPCs, subnets, security groups, IAM policies, EC2 instances, S3 buckets, RDS databases, Route 53, and Load Balancers.',
       'Deployed and configured Nginx web servers on EC2, performing Linux system administration, service management, and troubleshooting.',
       'Practiced CI/CD automation with Jenkins, containerization with Docker, configuration management, CloudWatch monitoring/alarms, and Terraform fundamentals through hands-on labs.',
     ],
   },
+  {
+    id: 'iamtechni',
+    index: '03.',
+    role: 'DevOps & Cloud Engineering Intern',
+    organization: 'IAMTECHNI',
+    employmentType: 'Internship',
+    period: 'Nov 2026 – Dec 2026',
+    credentialId: 'IAMT-PRO-2026-7G34A',
+    bullets: [
+      'Completed a 1-month Professional Internship focused on real-world DevOps and Cloud Engineering workflows (Credential ID: IAMT-PRO-2026-7G34A).',
+      'Worked across core DevOps and cloud areas including AWS, Linux administration, Docker, Kubernetes, Jenkins, CI/CD pipelines, Ansible, Puppet, MySQL, and Git/GitHub version control.',
+    ],
+  },
 ];
 
 export const EDUCATION = {
-  degree: 'Bachelor of Science in Computer Engineering',
+  degree: 'Bachelor of Technology (B.Tech) in Computer Science & Engineering',
   institution: 'Rajiv Gandhi College of Engineering and Technology',
   period: '2021 – 2025',
   location: 'Puducherry',
@@ -308,6 +350,24 @@ export interface CertificationItem {
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
+    id: 'cert-digicherry',
+    title: 'Puducherry Digital Internship Program — UI/UX Designer',
+    issuer: 'Digicherry Private Limited',
+    statusLine: 'Mar 2026 – Present · Puducherry, India (On-site)',
+    backSummary:
+      'Active on-site UI/UX Design internship focused on digital product interfaces, user-centered design principles, visual layouts, and cross-functional collaboration.',
+    coveredAreas: ['UI/UX Design', 'Visual Layouts', 'User-Centered Design', 'Visual Consistency', 'Digital Product Design'],
+  },
+  {
+    id: 'cert-fita',
+    title: 'Advanced AWS with DevOps',
+    issuer: 'FITA Academy',
+    statusLine: 'Hands-On Cloud & DevOps Track',
+    backSummary:
+      'Intensive practical training focused on custom VPC networking, EC2/Nginx administration, CloudWatch observability, and Terraform fundamentals.',
+    coveredAreas: ['Custom VPC & Subnets', 'IAM & Security Groups', 'EC2, S3 & RDS', 'Jenkins & Docker', 'Terraform Basics'],
+  },
+  {
     id: 'cert-iamtechni',
     title: 'Professional Internship in DevOps & Cloud Engineering',
     issuer: 'IAMTECHNI',
@@ -316,14 +376,5 @@ export const CERTIFICATIONS: CertificationItem[] = [
     backSummary:
       'Verified 1-month hands-on internship covering end-to-end cloud infrastructure provisioning, containerization, and CI/CD automation.',
     coveredAreas: ['AWS Cloud', 'Docker & Kubernetes', 'Jenkins CI/CD', 'Ansible & Puppet', 'Linux & MySQL'],
-  },
-  {
-    id: 'cert-fita',
-    title: 'Advanced AWS with DevOps',
-    issuer: 'FITA Academy',
-    statusLine: 'In Progress · Hands-On Cloud & DevOps Track',
-    backSummary:
-      'Intensive practical training focused on custom VPC networking, EC2/Nginx administration, CloudWatch observability, and Terraform fundamentals.',
-    coveredAreas: ['Custom VPC & Subnets', 'IAM & Security Groups', 'EC2, S3 & RDS', 'Jenkins & Docker', 'Terraform Basics'],
   },
 ];
